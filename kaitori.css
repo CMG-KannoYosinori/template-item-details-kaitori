@@ -8,22 +8,15 @@
   width: 100%;
 }
 
-.kaitori-product_wrap {
-  margin: 10px 0;
-}
-
 .kaitori-product_section {
-  margin: 5px 10px;
+  margin: 10px;
   border: 2px solid #fceae0;
 }
 
-.kaitori-product_header {
+.kaitori-product_title {
   background: #fffaec;
   border-top: 1px solid #fceae0;
   border-bottom: 1px solid #fceae0;
-}
-
-.kaitori-product_title {
   padding: 10px 5px;
   line-height: 1.2;
   text-align: center;
