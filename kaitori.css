@@ -65,19 +65,3 @@
 .kaitori-accordion_menu.open {
   display: block;
 }
-
-.kaitori-attention_header {
-  background: #fef2f2;
-}
-
-.kaitori-attention_title {
-  padding: 0 5px 10px;
-  line-height: 1.2;
-  text-align: center;
-  border-style: none;
-  font-size: 16px;
-}
-
-.kaitori-attention_list {
-  font-size: 16px;
-}
