@@ -48,9 +48,9 @@
 # HTML構造・マークアップ厳守ルール
 
 1. **出力範囲**
-   - 下記の「ベースHTMLテンプレート」にある `<div class="container">〜</div>` ブロック全体をそのまま出力してください。
+   - 下記の「ベースHTMLテンプレート」にある `<!DOCTYPE html>` から `</html>` までのHTML全体をそのまま出力してください。
 2. **クラス名・タグ構造・共通パーツの維持**
-   - `<link>` タグ、`<article class="p13249">`、`<div class="p13249main">`、`<div class="pjt--common">`（`include_tpl` および送料関係費の注意事項セクション）、末尾の `<script src="kaitori.js"></script>` は**一切変更・削除せず、そのまま出力**してください。
+   - `<head>` タグ内、`<body class="bootstrap-v3-3-7--scope">` などの外枠、`<link>` タグ、`<article class="p13249">`、`<div class="p13249main">`、`<div class="pjt--common">`（`include_tpl` および送料関係費の注意事項セクション）、末尾の `<script src="https://image.moratame.net/images/detail/kaitori/scripts/kaitori.js"></script>` は**一切変更・削除せず、そのまま出力**してください。
 3. **KV画像（`<figure class="kaitori-kv_image">`）**
    - ユーザーから画像URLや枚数の指定がある場合は、そのURLと枚数を反映してください。
    - 画像URLの指定がない場合は、テンプレートのダミーURLを維持しつつ、`alt` 属性のみ商品名に合わせた適切なテキストに書き換えてください。
@@ -80,6 +80,40 @@
 HTMLコードブロックの後に、参照した公式サイト・ECサイトのURL一覧を簡潔に記載してください。
 
 ```html
+<!DOCTYPE html>
+<html lang="ja">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>15656</title>
+    <link rel="stylesheet" href="https://www.moratame.net/css/bootstrap.v3.3.7--scope.css?2018041114" />
+    <link rel="stylesheet" href="https://www.moratame.net/css/reset.css?2016011315" />
+    <link rel="stylesheet" href="https://www.moratame.net/css/properties.css?2014100616" />
+    <link rel="stylesheet" href="https://www.moratame.net/css/main.css?2014092515" />
+    <link rel="stylesheet" href="https://www.moratame.net/css/layout.css?2014100717" />
+    <link rel="stylesheet" href="https://www.moratame.net/css/module.css?2014100717" />
+    <link rel="stylesheet" href="https://www.moratame.net/css/style--common-sp-and-pc.css" />
+    <link rel="stylesheet" href="https://www.moratame.net/css/style--pc.css" />
+    <link rel="stylesheet" href="https://www.moratame.net/s/css/style--sp.css" />
+    <style>
+      body {
+        margin: 0;
+      }
+
+      @media screen and (max-width: 640px) {
+        .p15656-detail-container {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bootstrap-v3-3-7--scope" style="min-width: 100%">
+    <div class="contents" style="margin-top: 0">
+      <div class="p15656-detail-container">
+        <!-- 商品概要 -->
         <div class="container">
           <!-- external-css -->
           <link rel="stylesheet" href="https://image.moratame.net/images/detail/common/common--set.css">
@@ -87,19 +121,19 @@ HTMLコードブロックの後に、参照した公式サイト・ECサイト�
           <link rel="stylesheet" href="https://image.moratame.net/images/detail/13249/13249.css">
           <!-- アコーディオン開閉アイコン（keyboard_arrow_up）用フォント -->
           <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=keyboard_arrow_up">
-          <link rel="stylesheet" href="kaitori.css">
+          <link rel="stylesheet" href="https://image.moratame.net/images/detail/kaitori/styles/kaitori.css">
 
           <article class="p13249">
             <div class="p13249main">
               <!-- KV -->
               <figure class="kaitori-kv_image">
-                <img src="https://image.moratame.net/img/project/15743-eyecatch.png" alt="久原醤油 冷や汁2種 アイキャッチ">
+                <img src="https://placehold.jp/30/dd6699/ffffff/1276x1276.png?text=KV" alt="" width="640" height="640">
               </figure>
               <figure class="kaitori-kv_image">
-                <img src="https://image.moratame.net/img/project/15473-2.jpg" alt="あごだしとごま香る冷や汁">
+                <img src="https://placehold.jp/30/6699dd/ffffff/1276x960.png?text=figure+1" alt="" width="2895" height="2041">
               </figure>
               <figure class="kaitori-kv_image">
-                <img src="https://image.moratame.net/img/project/15473-3.jpg" alt="冷や汁 梅味">
+                <img src="https://placehold.jp/30/66bb99/ffffff/1276x960.png?text=figure+2" alt="" width="2894" height="2039">
               </figure>
               <!-- /KV -->
 
@@ -232,6 +266,12 @@ HTMLコードブロックの後に、参照した公式サイト・ECサイト�
             <!-- /注意事項 -->
           </article>
 
-          <script src="kaitori.js"></script>
+          <script src="https://image.moratame.net/images/detail/kaitori/scripts/kaitori.js"></script>
         </div>
+        <!--//商品概要 -->
+      </div>
+    </div>
+  </body>
+
+</html>
 ```
