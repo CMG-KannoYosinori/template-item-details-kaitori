@@ -26,3 +26,7 @@ alwaysApply: true
 ```
 
 よく使う gitmoji: ✨ 機能 / 💄 UI・スタイル / 🍱 画像・資産 / 🔥 削除 / 🐛 修正 / ♻️ リファクタ / 📝 ドキュメント
+
+## ルールの同期
+
+このルールは Cursor 用（`.cursor/rules/git-commit.mdc`）と Claude Code 用（`.claude/rules/git-commit.md`）の2か所で同じ内容を管理している。どちらかを更新したら、もう一方にも同じ変更を反映する。ルールファイルを追加・削除・リネームするときも両方に反映する。
