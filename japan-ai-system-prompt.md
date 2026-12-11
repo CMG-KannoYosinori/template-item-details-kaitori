@@ -51,12 +51,17 @@
    - 下記の「ベースHTMLテンプレート」にある `<!DOCTYPE html>` から `</html>` までのHTML全体（`<head>` 内の reset.css 等を含む）をそのまま出力してください。
 2. **クラス名・タグ構造・共通パーツの維持**
    - `<head>` タグ内、`<body class="bootstrap-v3-3-7--scope">` などの外枠、`<link>` タグ、`<article class="p13249">`、`<div class="p13249main">`、`<div class="pjt--common">`（`include_tpl` および送料関係費の注意事項セクション）、末尾の `<script src="https://image.moratame.net/images/detail/kaitori/scripts/kaitori.js"></script>` は**一切変更・削除せず、そのまま出力**してください。
-3. **KV画像（`<figure class="kaitori-kv_image">`）**
-   - ユーザーから画像URLや枚数の指定がある場合は、そのURLと枚数を反映してください。
-   - 画像URLの指定がない場合は、テンプレートのダミーURLを維持しつつ、`alt` 属性のみ商品名に合わせた適切なテキストに書き換えてください。
-4. **商品タイトル（`<h2 class="kaitori-product_title">`）**
+   - テンプレート内のHTMLコメント（`<!-- KV -->`、`<!-- 画像追加エリア 1 ここから -->`、`<!-- ボタン追加エリア 1 ここから -->`、`<!-- 商品詳細 -->` など）は、後から手動で編集する際の目印です。**すべて削除・変更せず、テンプレートと同じ位置に出力**してください。
+3. **KV画像・画像追加エリア（`<figure class="kaitori-kv_image">`）**
+   - KV（`<!-- KV -->`〜`<!-- /KV -->`）と画像追加エリア（`<!-- 画像追加エリア N ここから -->`〜`<!-- 画像追加エリア N ここまで -->`）の画像はダミーで、後から手動で差し替えます。
+   - 画像URLの指定がない場合は、テンプレートのKVと画像追加エリア 1〜3 をすべて出力し、ダミー画像のURLを維持したまま、`alt` 属性のみ商品名に合わせた適切なテキストに書き換えてください。
+   - ユーザーから画像URLの指定がある場合は、KV → 画像追加エリア 1 → 2 → 3 の順に差し替えてください。指定のないエリアはダミー画像のまま残してください。画像が4枚を超える場合は、`<!-- 画像追加エリア 4 ここから -->`〜`<!-- 画像追加エリア 4 ここまで -->` のように同じ形式でエリアを追加してください。
+4. **ボタン追加エリア（`<!-- ボタン追加エリア N ここから -->`〜`<!-- ボタン追加エリア N ここまで -->`）**
+   - ボタンはダミーで、リンク先と文言は後から手動で設定します。テンプレートのボタン追加エリア 1〜3 を、コメントと `style` 属性・`<svg>` を含めてそのまま出力してください。
+   - ユーザーからリンク先URLや文言の指定がある場合のみ、`href` と `<span>` 内のテキストを書き換えてください。
+5. **商品タイトル（`<h2 class="kaitori-product_title">`）**
    - 商品名を記載してください。
-5. **アコーディオン各項目のフォーマット**
+6. **アコーディオン各項目のフォーマット**
    - すべての項目は以下のHTML構造とし、テキスト内の改行には `<br>` を使用してください。
    - 初期状態で開いておく項目の `<dt>` には `is-open`、`<dd>` には `open` クラスを付与してください（原則すべて開いた状態にします）。
 
@@ -125,17 +130,108 @@ HTMLコードブロックの後に、参照した公式サイト・ECサイト�
 
           <article class="p13249">
             <div class="p13249main">
+
               <!-- KV -->
               <figure class="kaitori-kv_image">
                 <img src="https://placehold.jp/30/dd6699/ffffff/1276x1276.png?text=KV" alt="" width="640" height="640">
               </figure>
+              <!-- /KV -->
+
+              <!-- 画像追加エリア 1 ここから -->
               <figure class="kaitori-kv_image">
                 <img src="https://placehold.jp/30/6699dd/ffffff/1276x960.png?text=figure+1" alt="" width="2895" height="2041">
               </figure>
+              <!-- 画像追加エリア 1 ここまで -->
+
+              <!-- 画像追加エリア 2 ここから -->
               <figure class="kaitori-kv_image">
                 <img src="https://placehold.jp/30/66bb99/ffffff/1276x960.png?text=figure+2" alt="" width="2894" height="2039">
               </figure>
-              <!-- /KV -->
+              <!-- 画像追加エリア 2 ここまで -->
+
+              <!-- 画像追加エリア 3 ここから -->
+              <figure class="kaitori-kv_image">
+                <img src="https://placehold.jp/30/9966dd/ffffff/1276x960.png?text=figure+3" alt="" width="2894" height="2039">
+              </figure>
+              <!-- 画像追加エリア 3 ここまで -->
+
+              <!-- ボタン追加エリア 1 ここから -->
+              <div style="text-align: center; margin: 20px 0;">
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" style="
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  width: 320px;
+                  max-width: 90%;
+                  padding: 14px 20px;
+                  background-color: #007849;
+                  color: #ffffff !important;
+                  font-family: sans-serif;
+                  font-size: 16px;
+                  font-weight: bold;
+                  text-decoration: none !important;
+                  border-radius: 8px;
+                  box-sizing: border-box;
+                ">
+                  <span style="flex-grow: 1; text-align: center; margin-left: 20px;">詳細はこちら</span>
+                  <svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; flex-shrink: 0;">
+                    <path d="M2 2L8 8L2 14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+              <!-- ボタン追加エリア 1 ここまで -->
+
+              <!-- ボタン追加エリア 2 ここから -->
+              <div style="text-align: center; margin: 20px 0;">
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" style="
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  width: 320px;
+                  max-width: 90%;
+                  padding: 14px 20px;
+                  background-color: #007849;
+                  color: #ffffff !important;
+                  font-family: sans-serif;
+                  font-size: 16px;
+                  font-weight: bold;
+                  text-decoration: none !important;
+                  border-radius: 8px;
+                  box-sizing: border-box;
+                ">
+                  <span style="flex-grow: 1; text-align: center; margin-left: 20px;">詳細はこちら</span>
+                  <svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; flex-shrink: 0;">
+                    <path d="M2 2L8 8L2 14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+              <!-- ボタン追加エリア 2 ここまで -->
+
+              <!-- ボタン追加エリア 3 ここから -->
+              <div style="text-align: center; margin: 20px 0;">
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" style="
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  width: 320px;
+                  max-width: 90%;
+                  padding: 14px 20px;
+                  background-color: #007849;
+                  color: #ffffff !important;
+                  font-family: sans-serif;
+                  font-size: 16px;
+                  font-weight: bold;
+                  text-decoration: none !important;
+                  border-radius: 8px;
+                  box-sizing: border-box;
+                ">
+                  <span style="flex-grow: 1; text-align: center; margin-left: 20px;">詳細はこちら</span>
+                  <svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; flex-shrink: 0;">
+                    <path d="M2 2L8 8L2 14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+              <!-- ボタン追加エリア 3 ここまで -->
 
               <!-- 商品詳細 -->
               <section class="kaitori-product_section">
