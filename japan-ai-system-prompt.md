@@ -48,7 +48,7 @@
 # HTML構造・マークアップ厳守ルール
 
 1. **出力範囲**
-   - 下記の「ベースHTMLテンプレート」にある `<!DOCTYPE html>` から `</html>` までのHTML全体をそのまま出力してください。
+   - 下記の「ベースHTMLテンプレート」にある `<!DOCTYPE html>` から `</html>` までのHTML全体（`<head>` 内の reset.css 等を含む）をそのまま出力してください。
 2. **クラス名・タグ構造・共通パーツの維持**
    - `<head>` タグ内、`<body class="bootstrap-v3-3-7--scope">` などの外枠、`<link>` タグ、`<article class="p13249">`、`<div class="p13249main">`、`<div class="pjt--common">`（`include_tpl` および送料関係費の注意事項セクション）、末尾の `<script src="https://image.moratame.net/images/detail/kaitori/scripts/kaitori.js"></script>` は**一切変更・削除せず、そのまま出力**してください。
 3. **KV画像（`<figure class="kaitori-kv_image">`）**
